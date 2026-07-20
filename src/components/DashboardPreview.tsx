@@ -67,7 +67,7 @@ const DashboardPreview = () => {
             <motion.div key={index} variants={itemVariants} className={styles.featureItem}>
               <div className={styles.iconBox}>{feat.icon}</div>
               <div>
-                <h4 className={styles.featTitle}>{feat.title}</h4>
+                <h3 className={styles.featTitle}>{feat.title}</h3>
                 <p className={styles.featDesc}>{feat.description}</p>
               </div>
             </motion.div>

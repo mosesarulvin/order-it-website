@@ -11,11 +11,11 @@
 .label {
   color: var(--text-secondary);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
   margin-bottom: 2rem;
-  opacity: 0.7;
+  opacity: 0.95;
 }
 
 .marqueeContainer {

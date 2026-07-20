@@ -116,7 +116,7 @@ const Hero = () => {
               <QrCode size={120} className={styles.qrIcon} />
               <div className={styles.scannerLine}></div>
             </div>
-            <h3 style={{ marginTop: '1.5rem', marginBottom: '0.5rem' }}>Scan to Order</h3>
+            <h2 style={{ marginTop: '1.5rem', marginBottom: '0.5rem', fontSize: '1.25rem' }}>Scan to Order</h2>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Table 4 • Central Cafe</p>
           </div>
         </div>

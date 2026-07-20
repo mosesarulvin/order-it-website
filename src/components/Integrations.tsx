@@ -71,7 +71,7 @@ const Integrations = () => {
         {integrations.map((item, index) => (
           <motion.div key={index} variants={itemVariants} className={styles.integrationCard}>
             <div className={styles.iconBox}>{item.icon}</div>
-            <h4 className={styles.title}>{item.title}</h4>
+            <h3 className={styles.title}>{item.title}</h3>
             <p className={styles.desc}>{item.desc}</p>
           </motion.div>
         ))}

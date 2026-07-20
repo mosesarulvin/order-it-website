@@ -68,7 +68,7 @@ const Testimonials = () => {
             <div className={styles.author}>
               <img src={test.avatar} alt={test.name} className={styles.avatar} />
               <div className={styles.authorInfo}>
-                <h4>{test.name}</h4>
+                <h3>{test.name}</h3>
                 <span>{test.role}</span>
               </div>
             </div>

@@ -59,7 +59,7 @@ function App() {
             <p style={{ fontSize: '0.9rem', lineHeight: '1.6' }}>The ultimate QR-code ordering platform for modern cafes and restaurants.</p>
           </div>
           <div>
-            <h4 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Product</h4>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem', fontSize: '1.1rem' }}>Product</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <button onClick={() => setCurrentPage('home')} style={{ color: 'inherit', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit' }}>Features</button>
               <button onClick={() => setCurrentPage('home')} style={{ color: 'inherit', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit' }}>Pricing</button>
@@ -68,7 +68,7 @@ function App() {
             </div>
           </div>
           <div>
-            <h4 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Legal</h4>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem', fontSize: '1.1rem' }}>Legal</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.9rem' }}>
               <button onClick={() => setCurrentPage('privacy')} style={{ color: 'inherit', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit' }}>Privacy Policy</button>
               <button onClick={() => setCurrentPage('terms')} style={{ color: 'inherit', background: 'none', border: 'none', padding: 0, cursor: 'pointer', textAlign: 'left', font: 'inherit' }}>Terms of Service</button>
