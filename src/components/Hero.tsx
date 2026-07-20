@@ -3,19 +3,34 @@ import type { MouseEvent as ReactMouseEvent } from 'react';
 import { ArrowRight, QrCode } from 'lucide-react';
 import styles from './Hero.module.css';
 
+import { useRef } from 'react';
+
 const MagneticButton = ({ children, href, className }: { children: React.ReactNode, href: string, className: string }) => {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
   const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
+  const rectRef = useRef<DOMRect | null>(null);
+
+  const handleMouseEnter = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    rectRef.current = e.currentTarget.getBoundingClientRect();
+  };
 
   const handleMouse = (e: ReactMouseEvent<HTMLAnchorElement>) => {
-    const { clientX, clientY, currentTarget } = e;
-    const { width, height, left, top } = currentTarget.getBoundingClientRect();
+    if (!rectRef.current) {
+      rectRef.current = e.currentTarget.getBoundingClientRect();
+    }
+    const { width, height, left, top } = rectRef.current;
     const centerX = left + width / 2;
     const centerY = top + height / 2;
-    x.set((clientX - centerX) * 0.2);
-    y.set((clientY - centerY) * 0.2);
+    x.set((e.clientX - centerX) * 0.2);
+    y.set((e.clientY - centerY) * 0.2);
+  };
+
+  const handleMouseLeave = () => {
+    rectRef.current = null;
+    x.set(0);
+    y.set(0);
   };
 
   return (
@@ -24,8 +39,9 @@ const MagneticButton = ({ children, href, className }: { children: React.ReactNo
       className={className}
       target="_blank"
       rel="noopener noreferrer"
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouse}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
+      onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
     >
       {children}
@@ -36,17 +52,26 @@ const MagneticButton = ({ children, href, className }: { children: React.ReactNo
 const Hero = () => {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const heroRectRef = useRef<DOMRect | null>(null);
 
-  const handleMouseMove = ({ clientX, clientY, currentTarget }: ReactMouseEvent) => {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
+  const handleMouseEnter = (e: ReactMouseEvent) => {
+    heroRectRef.current = e.currentTarget.getBoundingClientRect();
+  };
+
+  const handleMouseMove = (e: ReactMouseEvent) => {
+    if (!heroRectRef.current) {
+      heroRectRef.current = e.currentTarget.getBoundingClientRect();
+    }
+    mouseX.set(e.clientX - heroRectRef.current.left);
+    mouseY.set(e.clientY - heroRectRef.current.top);
   };
 
   return (
     <section 
       className={styles.heroWrapper}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
+      onMouseLeave={() => { heroRectRef.current = null; }}
     >
       <motion.div
         className={styles.ambientGlow}
