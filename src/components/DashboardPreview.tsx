@@ -112,15 +112,15 @@ const DashboardPreview = () => {
                 <motion.div
                   className={`${styles.kanbanCard} ${styles.animatedCard}`}
                   animate={{
-                    left:            ['calc(0% + 0.75rem)', 'calc(0% + 0.75rem)', 'calc(0% + 0.75rem)', 'calc(33.333% + 1.083rem)', 'calc(33.333% + 1.083rem)', 'calc(66.666% + 1.416rem)', 'calc(66.666% + 1.416rem)', 'calc(66.666% + 1.416rem)', 'calc(0% + 0.75rem)'],
-                    borderLeftColor: ['#ff6b4a',            '#ff6b4a',            '#ff6b4a',            '#ffbd2e',                  '#ffbd2e',                  '#28c840',                  '#28c840',                  '#28c840',                  '#ff6b4a'],
-                    opacity:         [0,                    1,                    1,                    1,                          1,                          1,                          1,                          0,                          0],
-                    scale:           [0.9,                  1,                    1,                    1,                          1,                          1,                          1,                          0.9,                        0.9]
+                    x:               [0,          0,          0,          'calc(100% + 1rem)', 'calc(100% + 1rem)', 'calc(200% + 2rem)', 'calc(200% + 2rem)', 'calc(200% + 2rem)', 0],
+                    borderLeftColor: ['#ff6b4a',  '#ff6b4a',  '#ff6b4a',  '#ffbd2e',           '#ffbd2e',           '#28c840',           '#28c840',           '#28c840',           '#ff6b4a'],
+                    opacity:         [0,          1,          1,          1,                   1,                   1,                   1,                   0,                   0],
+                    scale:           [0.9,        1,          1,          1,                   1,                   1,                   1,                   0.9,                 0.9]
                   }}
                   transition={{
                     duration: 8,
                     repeat: Infinity,
-                    times:           [0,                    0.05,                 0.2,                  0.3,                        0.6,                        0.7,                        0.9,                        0.98,                       1],
+                    times:           [0,          0.05,       0.2,        0.3,                 0.6,                 0.7,                 0.9,                 0.98,                1],
                     ease: "easeInOut"
                   }}
                 />
