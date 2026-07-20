@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://order-it-eta.vercel.app/register/sitemap.xml

@@ -1,0 +1,115 @@
+.comparisonSection {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto calc(var(--spacing-xl) * 1);
+}
+
+.sectionHeader h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.sectionDesc {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+}
+
+.tableWrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.tableGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.headerCell {
+  padding: 1.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-align: left;
+  background: var(--mockup-col-bg);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.cell {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.featureCol {
+  font-weight: 500;
+  border-right: 1px solid var(--glass-border);
+}
+
+.highlightCol {
+  background: rgba(255, 107, 74, 0.03); /* Keep subtle accent tint */
+  border-right: 1px solid var(--glass-border);
+}
+
+.checkIcon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.xIcon {
+  color: var(--text-secondary);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.legacyText {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 1fr;
+    border-bottom: 2px solid var(--glass-border-hover);
+  }
+  
+  .headerCell {
+    display: none;
+  }
+  
+  .cell {
+    padding: 1rem 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  
+  .featureCol {
+    background: var(--mockup-col-bg);
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding-bottom: 0.5rem;
+    border-bottom: none;
+  }
+}

@@ -1,0 +1,115 @@
+.featuresSection {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.sectionHeader h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-bottom: var(--spacing-md);
+}
+
+.sectionDesc {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+  perspective: 1000px;
+}
+
+.bentoCard {
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.5rem;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  overflow: hidden;
+  position: relative;
+}
+
+.bentoCard:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md), var(--shadow-glass), inset 0 0 0 1px var(--accent-glow);
+}
+
+.textContent {
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+  flex: 1;
+}
+
+.bentoCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.bentoCard p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.iconWrapper {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+}
+
+/* Subtle background glow for bento cards based on icon color */
+.bentoCard::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: var(--text-secondary);
+  filter: blur(80px);
+  opacity: 0.1;
+  border-radius: 50%;
+  z-index: 1;
+  transition: opacity var(--transition-slow);
+}
+
+.bentoCard:hover::before {
+  opacity: 0.2;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .bentoCard {
+    grid-column: span 2 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bentoCard {
+    grid-column: span 1 !important;
+  }
+}

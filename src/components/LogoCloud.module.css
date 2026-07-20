@@ -1,0 +1,67 @@
+.cloudSection {
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--glass-border);
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+
+.marqueeContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marqueeContent {
+  display: flex;
+  gap: 4rem;
+  padding-right: 4rem; /* Ensure gap applies to the end before repeating */
+  animation: scroll 30s linear infinite;
+  min-width: 200%; /* Enough width to loop cleanly */
+}
+
+.marqueeContent:hover {
+  animation-play-state: paused;
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  font-weight: 600;
+  font-size: 1.125rem;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+
+.logoName {
+  letter-spacing: -0.5px;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .marqueeContent {
+    animation-duration: 20s;
+  }
+}
